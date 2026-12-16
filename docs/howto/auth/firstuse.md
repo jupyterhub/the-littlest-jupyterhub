@@ -38,8 +38,11 @@ password.
 
 ## Users changing their own password
 
-Users can change their password by first logging into their account and then visiting
-the url `<your_server_ip>/hub/auth/change-password`.
+Users can change their password by:
+
+1. Logging into their JupyterHub account with their current password.
+2. Visiting `<your_server_ip>/hub/auth/change-password`.
+3. Entering their current password and their new password, then submitting the form.
 
 ## Allowing anyone to log in to your JupyterHub
 
