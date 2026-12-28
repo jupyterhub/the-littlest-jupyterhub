@@ -28,7 +28,7 @@ application to your `tljh` configuration.
 
    - **App client secret** From the App client page
 
-   - **Callback URL** This should be the domain you are hosting you server on:
+   - **Callback URL** This should be the domain you are hosting your server on:
 
      ```
      http(s)://<my-tljh-ip-address>/hub/oauth_callback
@@ -40,16 +40,19 @@ application to your `tljh` configuration.
      http(s)://<my-tljh-ip-address>
      ```
 
-   - **Auth Domain** Create an auth domain e.g. \<my_jupyter_hub>:
+   - **Auth Domain** Create an auth domain. For example, if your domain prefix
+     is `my-jupyter-hub` and your AWS Region is `eu-west-1`, the auth domain is:
 
      ```
-     https://<<my_jupyter_hub>.auth.eu-west-1.amazoncognito.com
+     https://my-jupyter-hub.auth.eu-west-1.amazoncognito.com
      ```
 
 ## Install and configure an AWS EC2 Instance with userdata
 
 By adding following script to the ec2 instance user data you should be
-able to configure the instance automatically, replace relevant placeholders:
+able to configure the instance automatically, replace relevant placeholders.
+Replace `your-AWSCognito-domain` with the auth domain host only, without
+`https://`, because the URLs below already include the scheme:
 
 ```bash
 #!/bin/bash
@@ -94,7 +97,9 @@ Using your preferred editor create the config file:
 /opt/tljh/config/jupyterhub_config.d/awscognito.py
 ```
 
-substituting the relevant variables:
+substituting the relevant variables. Replace `your-AWSCognito-domain` with the
+auth domain host only, without `https://`, because the URLs below already
+include the scheme:
 
 ```python
 c.GenericOAuthenticator.client_id = "[your app ID]"
